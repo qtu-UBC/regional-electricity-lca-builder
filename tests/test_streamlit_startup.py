@@ -35,7 +35,7 @@ class StreamlitStartupTests(unittest.TestCase):
         )
         self.assertEqual(
             [tab.label for tab in at.tabs],
-            ["Start · Scenario Lab", "1 · Build supply mix", "2 · Select providers",
+            ["1 · Build supply mix", "2 · Select providers",
              "3 · Export to openLCA", "Guide & cautions"],
         )
         self.assertFalse(any("GWP" in tab.label for tab in at.tabs))
