@@ -35,6 +35,50 @@ In openLCA 2, restore the matching licensed class `.zolca`; choose **Import → 
 
 **MV v0.9:** Supports an instructor-reviewed three-process topology (regional HV market → HV-to-MV transformation → regional MV market) by copying original region-specific coefficients, network exchanges and self-consumption from a local, licensed source. All user-specified generation is modeled through the HV pathway; direct MV generation from the original market is replaced rather than retained. The three-process replication can be exported immediately from structurally valid extracted source data. Custom export is gated on instructor review, recorded numeric agreement for GWP and another impact category, matching source fingerprint, and approved generation providers. Replication evidence is instructor-entered, not independently computed by the cloud app. **Low-voltage supply, real power flows, actual regional import/export balances and general multi-voltage topologies remain unsupported.**
 
+## Future work — background electricity relinking
+
+**Current limitation:** The builder exports customized HV/MV electricity
+**foreground** processes for ecoinvent 3.12 cut-off. A project model can
+explicitly link its direct electricity inputs to the new provider, but
+**existing ecoinvent background processes retain their original electricity
+providers**. For example, replacing electricity used directly at an SAF plant
+does not automatically change electricity consumed upstream to produce
+hydrogen, chemicals, or materials.
+
+**Proposed extension:** Add optional, **scenario-specific background electricity
+relinking**, while preserving the unmodified ecoinvent database as the baseline.
+
+1. **Discover and preview:** Identify electricity inputs and their current
+   providers in selected upstream processes or a product-system supply chain.
+2. **Define a defensible scope:** Filter by **process geography, electricity
+   voltage, technology, and scenario boundary**. A Northwest Ontario
+   electricity scenario must not automatically replace electricity used in
+   unrelated regions or at incompatible voltages.
+3. **Create modified process copies:** Relink eligible electricity exchanges to
+   the customized HV/MV provider without overwriting the original ecoinvent
+   activities. Keep all other exchanges and explicit providers unchanged.
+4. **Preserve supply-chain consistency:** Ensure downstream product-system
+   links resolve to the modified copies where intended; inspect for
+   unintended background substitutions, loops, or double-counted losses.
+5. **Document and validate:** Export a change log of affected process IDs,
+   exchanges, old/new providers and amounts. Compare **foreground-only** and
+   **selectively relinked background** scenarios in openLCA using the same
+   functional unit and LCIA method; include sensitivity tests and review.
+
+**Implementation pathway:** Start with selective process cloning and
+provider relinking for a few relevant upstream activities in the current
+openLCA JSON-LD workflow. Investigate [Wurst](https://github.com/polca/wurst)
+for larger-scale, programmatic background transformation. Wurst primarily
+operates in the Brightway ecosystem, so a Wurst-based route would require
+a compatible database conversion/export and **separate validation** before
+using its results in openLCA. Replacing the entire background database is
+**not required** for the first selective-relinking implementation.
+
+This is a **planned capability, not implemented functionality**. Any extension
+must respect ecoinvent licensing: licensed inventory exchanges and modified
+background datasets should remain in authorized local environments, not be
+published through the public Streamlit deployment.
+
 ## Instructor preparation (local)
 
 **[Instructor classroom runbook](docs/INSTRUCTOR_CLASSROOM_RUNBOOK.md)** (current recommended sequence). [Legacy setup notes](docs/SETUP_v0.4.md) are retained for historical reference.
