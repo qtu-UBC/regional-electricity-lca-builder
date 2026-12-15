@@ -8,6 +8,18 @@ An LCI database may lack a current, representative electricity supply mix for th
 
 **Caution:** The tool does not supply ecoinvent inventory data, retrieve electricity statistics, verify a local generation mix against consumption, or certify results.
 
+## Start here: zero-install student scenario lab (new, proposed branch)
+
+The first tab, **Start · Scenario Lab**, is designed for a browser-only class activity:
+
+- **Students:** Open the existing deployed Streamlit app; choose the default illustrative comparison; adjust two invented electricity-intensity assumptions; explicitly select eligible local upstream activities; review which processes change or stay excluded; download a short reflection. **No installations, Python, openLCA, login or file upload required.**
+- **Instructor-calculated alternative:** In the same tab, students can upload a tiny, instructor-prepared **aggregate LCIA results JSON** and compare baseline, foreground-only and selected-upstream cases. An instructor can create the handoff file in the same tab, with no coding, after separately calculating and checking the three scenarios on an authorized licensed openLCA workstation.
+- **Evidence boundary:** The interactive model uses invented example coefficients and does **not** run LCI, LCIA or background relinking. An instructor report is uploaded evidence, **not** an independently verified calculation. The app never sends licensed background exchanges to Streamlit Cloud.
+
+[Browser-first student lab and instructor handoff](tutorials/Browser_First_Electricity_Scenario_Lab.md)
+
+The original **Build supply mix**, **Select providers**, **Export to openLCA** and **Guide & cautions** tabs remain available for the advanced LCA workflow. The [background relinking implementation plan](docs/BACKGROUND_ELECTRICITY_RELINKING_PLAN.md) describes a **separate, not-yet-implemented** local engine, not a cloud feature.
+
 ## Start here (classroom workflow)
 
 - **Instructor:** [Classroom runbook — complete preclass and validation sequence](docs/INSTRUCTOR_CLASSROOM_RUNBOOK.md)
@@ -108,7 +120,7 @@ The catalog's UUIDs are tied to the particular converted openLCA database. Diffe
 
 ## Repository layout
 
-The entry point remains `streamlit run app.py`. Core app modules stay at the
+The entry point remains `streamlit run app.py`. The browser-first lab lives in `classroom_lab.py` and its synthetic logic and aggregate-only report schema in `classroom_core.py`. Core app modules stay at the
 root so existing imports, test scripts and Streamlit Cloud deployment keep working.
 
 | Path | Purpose |

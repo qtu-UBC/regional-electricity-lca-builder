@@ -12,6 +12,8 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from classroom_lab import render_classroom_lab
+
 from grid_core import (
     TECHNOLOGIES, parse_mix_csv, validate_scenario, dump_supply_mix_csv,
     scenario_documentation_report,
@@ -95,7 +97,7 @@ if "starting_mix_rows" not in st.session_state:
 
 st.set_page_config(page_title="Regional Electricity LCA Builder", page_icon="⚡", layout="wide")
 st.title("⚡ Regional Electricity LCA Builder")
-st.caption("Create a documented regional electricity supply scenario for use in openLCA.")
+st.caption("Explore regional electricity scenarios in your browser, then optionally export a documented model to openLCA.")
 st.info(
     "**Problem this tool solves:** LCI databases often lack an up-to-date electricity mix "
     "for a specific region. Combine documented generation shares with existing "
@@ -105,12 +107,16 @@ st.info(
     "verify regional grid statistics."
 )
 
-tab_build, tab_library, tab_openlca, tab_help = st.tabs([
+tab_classroom, tab_build, tab_library, tab_openlca, tab_help = st.tabs([
+    "Start · Scenario Lab",
     "1 · Build supply mix",
     "2 · Select providers",
     "3 · Export to openLCA",
     "Guide & cautions",
 ])
+
+with tab_classroom:
+    render_classroom_lab()
 
 with tab_build:
     st.subheader("Start with an example or create your own")
