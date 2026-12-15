@@ -37,6 +37,8 @@ In openLCA 2, restore the matching licensed class `.zolca`; choose **Import → 
 
 ## Future work — background electricity relinking
 
+**Development plan:** [Selective background electricity relinking — architecture, safety checks, phased implementation and acceptance criteria](docs/BACKGROUND_ELECTRICITY_RELINKING_PLAN.md). This is **planned work**; no background provider relinking is implemented in the current app.
+
 **Current limitation:** The builder exports customized HV/MV electricity
 **foreground** processes for ecoinvent 3.12 cut-off. A project model can
 explicitly link its direct electricity inputs to the new provider, but
