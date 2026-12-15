@@ -8,6 +8,12 @@ An LCI database may lack a current, representative electricity supply mix for th
 
 **Caution:** The tool does not supply ecoinvent inventory data, retrieve electricity statistics, verify a local generation mix against consumption, or certify results.
 
+## Visual overview: one grid, three LCA stories
+
+![One Grid. Three LCA Stories. One Path Forward.](assets/infographics/one-grid-three-lca-stories.svg)
+
+The infographic shows the classroom foundation and the trajectory toward selective relinking and advanced tools. The library names on the right are **learning-path examples**, not dependencies or capabilities implemented by this tool. The current student lab uses a clearly synthetic teaching model; background relinking remains planned.
+
 ## Start here: zero-install student scenario lab (new, proposed branch)
 
 The first tab, **Start · Scenario Lab**, is designed for a browser-only class activity:
